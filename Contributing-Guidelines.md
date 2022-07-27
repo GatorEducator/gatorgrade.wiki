@@ -18,7 +18,34 @@ GatorGrade is maintained using the [GitHub Flow](https://docs.github.com/en/get-
 
 ### Testing Changes
 
-As you make changes, you should test your changes to make sure they have not caused any regressions in the GatorGrade system. You can do this by running:
+#### Running GatorGrade Locally
+
+As you make changes, you will want to see how they affect the output of GatorGrade. To do this, in the branch that contains your changes, run:
+
+```console
+poetry build
+```
+
+This will build an archive (i.e. a release artifact) of GatorGrade that contains your changes. To use this archive, you can install it with `pipx`:
+
+
+```console
+pipx install dist/gatorgrade-<archive-version>.whl
+```
+
+Then, you can run the `gatorgrade` command in any assignment repository to view the output of GatorGrade with your changes.
+
+If you have already done this, have made additional changes, and would like to try out your most recent changes, we recommend that you first uninstall GatorGrade with `pipx`:
+
+```console
+pipx uninstall gatorgrade
+```
+
+Then, you can proceed with building and installing a new GatorGrade archive.
+
+#### Running the Test Suite
+
+You should also test that your changes have not caused any regressions in the GatorGrade system. You can do this by running:
 
 ```console
 poetry run task test
@@ -32,7 +59,7 @@ Additionally, you should lint your changes to make sure they follow the stylisti
 poetry run task lint
 ```
 
-This will run the `lint` task, which executes various linters, such as `pylint`, which ensure that the style of your changes matches the rest of GatorGrade. Any linting errors that appear should be addressed.
+This will run the `lint` task, which executes various linters such as `pylint`, that ensure that the style of your changes matches the rest of GatorGrade. Any linting errors that appear should be addressed.
 
 ### Committing Changes
 
